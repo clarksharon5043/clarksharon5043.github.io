@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>视频社区完美剧院 - 高清影视在线观看 | 热门剧集推荐</title>
+    <meta name="description" content="视频社区完美剧院为您提供海量高清影视资源，涵盖热门剧集、经典电影、综艺动漫等精彩内容。智能推荐算法精准匹配观影喜好，极速高清播放无卡顿，支持多端同步观看。全新社区互动玩法重磅上线，邀请您与万千影迷共同开启极致观影之旅！">
+    <meta name="keywords" content="视频社区完美剧院,高清影视,热门剧集,电影综艺,在线观影,智能推荐">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <style>
+        /* ===== 全局变量 ===== */
+        :root {
+            --primary: #4F46E5;
+            --primary-light: #818CF8;
+            --accent: #06B6D4;
+            --accent-light: #67E8F9;
+            --bg: #0B0E1A;
+            --bg2: #111827;
+            --card-bg: rgba(255, 255, 255, 0.055);
+            --card-border: rgba(255, 255, 255, 0.09);
+            --text-primary: #E2E8F0;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            --radius-adv: 70px;
+            --radius-card: 24px;
+            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.35);
+            --shadow-hover: 0 16px 48px rgba(79, 70, 229, 0.25);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --container: 1200px;
+        }
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.9;
+            color: var(--text-primary);
+            background: var(--bg);
+            overflow-x: hidden;
+        }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* ===== 粒子背景 ===== */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        /* ===== 导航栏 ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(11, 14, 26, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 42px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 24px rgba(79, 70, 229, 0.4);
+        }
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: #fff;
+            stroke-width: 2;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(120deg, var(--primary-light), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            list-style: none;
+        }
+        .navbar-menu a {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            position: relative;
+            padding: 4px 2px;
+        }
+        .navbar-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+        .navbar-menu a:hover {
+            color: var(--text-primary);
+        }
+        .navbar-menu a:hover::after {
+            width: 100%;
+        }
+        /* ===== Banner ===== */
+        .hero {
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 40px;
+            background: linear-gradient(135deg, #0B0E1A 0%, #151B33 50%, #0F1325 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.25) 0%, transparent 70%);
+            top: -100px;
+            left: -100px;
+            animation: floatBlob 12s infinite alternate ease-in-out;
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, transparent 70%);
+            bottom: 0;
+            right: 0;
+            animation: floatBlob 10s infinite alternate-reverse ease-in-out;
+            border-radius: 50%;
+            z-index: 0;
+        }
+        @keyframes floatBlob {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(40px, -30px) scale(1.08);
+            }
+        }
+        .hero .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+        .hero-left {
+            flex: 1 1 480px;
+            max-width: 600px;
+            padding-top: 20px;
+        }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 40px;
+            padding: 8px 20px;
+            font-size: 14px;
+            color: var(--accent-light);
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .hero-tag i {
+            font-size: 16px;
+        }
+        .hero h1 {
+            font-size: clamp(30px, 4.2vw, 48px);
+            font-weight: 900;
+            line-height: 1.25;
+            color: #fff;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+        .hero-desc {
+            font-size: 17px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            max-width: 480px;
+        }
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 36px;
+        }
+        .hero-tags span {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            padding: 6px 18px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(6px);
+            transition: var(--transition);
+        }
+        .hero-tags span:hover {
+            border-color: var(--primary-light);
+            color: #fff;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary), #6D28D9);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 30px rgba(79, 70, 229, 0.35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(79, 70, 229, 0.45);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateY(-3px);
+        }
+        /* 右栏：显示器 */
+        .hero-right {
+            flex: 1 1 480px;
+            max-width: 560px;
+            perspective: 1000px;
+        }
+        .monitor {
+            background: rgba(15, 23, 42, 0.9);
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(79, 70, 229, 0.08);
+            overflow: hidden;
+            transform: rotateY(-2deg) rotateX(1deg);
+            transition: transform 0.5s ease;
+        }
+        .monitor:hover {
+            transform: rotateY(0deg) rotateX(0deg);
+        }
+        .monitor-statusbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 10px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #F87171;
+        }
+        .status-dot:nth-child(2) {
+            background: #FBBF24;
+        }
+        .status-dot:nth-child(3) {
+            background: #34D399;
+        }
+        .monitor-body {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            gap: 16px;
+            padding: 24px 20px;
+            align-items: center;
+            min-height: 180px;
+        }
+        .monitor-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .monitor-brand-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(79, 70, 229, 0.4);
+        }
+        .monitor-brand-name {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        .monitor-gauge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .monitor-gauge svg {
+            width: 100px;
+            height: 100px;
+            transform: rotate(-90deg);
+        }
+        .gauge-bg {
+            stroke: rgba(255, 255, 255, 0.08);
+            stroke-width: 8;
+            fill: none;
+        }
+        .gauge-progress {
+            stroke: url(#gradient);
+            stroke-width: 8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-dasharray: 314;
+            stroke-dashoffset: 80;
+            animation: gaugeAnim 3s ease infinite alternate;
+        }
+        @keyframes gaugeAnim {
+            0% {
+                stroke-dashoffset: 100;
+            }
+            100% {
+                stroke-dashoffset: 60;
+            }
+        }
+        .gauge-center {
+            font-size: 14px;
+            fill: var(--text-primary);
+            font-weight: 700;
+            transform: rotate(90deg);
+            text-anchor: middle;
+        }
+        .monitor-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            padding-bottom: 6px;
+        }
+        .stat-item span:last-child {
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+        /* ===== 通用模块标题 ===== */
+        .section-title-wrap {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title-wrap h2 {
+            font-size: clamp(26px, 3.5vw, 40px);
+            font-weight: 900;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .section-title-wrap .sub-title {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        /* ===== 核心优势模块 ===== */
+        .section-advantage {
+            padding: 100px 0;
+            background: linear-gradient(180deg, #0B0E1A 0%, #111827 100%);
+            position: relative;
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .advantage-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-adv);
+            padding: 40px 36px;
+            text-align: center;
+            backdrop-filter: blur(16px);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .advantage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(129, 140, 248, 0.3);
+            box-shadow: var(--shadow-hover);
+        }
+        .advantage-card:hover::before {
+            opacity: 1;
+        }
+        .advantage-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.3);
+        }
+        .advantage-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+        .advantage-card p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+        /* ===== 精选视频模块 ===== */
+        .section-video {
+            padding: 100px 0;
+            background: var(--bg);
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .video-card {
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .video-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(129, 140, 248, 0.25);
+            box-shadow: var(--shadow-hover);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #1E1B4B, #312E81);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .video-thumbnail .tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 13px;
+            backdrop-filter: blur(4px);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            transition: var(--transition);
+            position: relative;
+            z-index: 2;
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .play-btn i {
+            color: #fff;
+            font-size: 20px;
+            margin-left: 4px;
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            border-radius: 14px;
+            padding: 4px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+        .video-info {
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .video-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 14px;
+            flex: 1;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .video-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tag-video {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 16px;
+            padding: 3px 14px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .tag {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+            border-radius: 16px;
+            padding: 3px 14px;
+            font-size: 13px;
+        }
+        /* ===== 相关资讯模块 ===== */
+        .section-news {
+            padding: 100px 0;
+            background: var(--bg);
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .section-news .section-title-wrap::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: var(--radius-card);
+            padding: 26px 28px;
+            display: flex;
+            flex-direction: column;
+            min-height: 260px;
+            transition: var(--transition);
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(129, 140, 248, 0.25);
+            box-shadow: var(--shadow-hover);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--accent-light);
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .news-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 12px;
+            flex-shrink: 0;
+            min-height: 51px;
+        }
+        .news-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+        .news-link {
+            margin-top: auto;
+            font-size: 14px;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            align-self: flex-start;
+        }
+        .news-link:hover {
+            color: var(--primary-light);
+        }
+        /* ===== FAQ模块 ===== */
+        .section-faq {
+            padding: 100px 0;
+            background: linear-gradient(180deg, #111827, #0B0E1A);
+        }
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .faq-item {
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: var(--radius-card);
+            padding: 0;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+        .faq-item:hover {
+            border-color: rgba(129, 140, 248, 0.25);
+            box-shadow: var(--shadow-card);
+            transform: translateY(-3px);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 22px 26px;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-light);
+            transition: var(--transition);
+            border-radius: var(--radius-card);
+        }
+        .faq-question i {
+            font-size: 18px;
+            color: var(--primary);
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .faq-question .faq-toggle {
+            margin-left: auto;
+            transition: transform 0.4s;
+            font-size: 18px;
+            color: var(--text-secondary);
+        }
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+            padding: 0 26px;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 26px 26px;
+        }
+        .faq-answer ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .faq-answer li {
+            padding: 8px 0 8px 24px;
+            position: relative;
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .faq-answer li:last-child {
+            border-bottom: none;
+        }
+        .faq-answer li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 14px;
+            top: 8px;
+        }
+        /* ===== 评论模块 ===== */
+        .section-comment {
+            padding: 100px 0;
+            background: var(--bg);
+        }
+        .comment-container {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: var(--shadow-card);
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+        }
+        .comment-form-wrap {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-card);
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .comment-form-wrap label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        .comment-input {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 14px 20px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 15px;
+            width: 100%;
+            transition: var(--transition);
+            outline: none;
+        }
+        .comment-input:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+        }
+        .comment-input::placeholder {
+            color: var(--text-muted);
+        }
+        .comment-textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+        .comment-submit {
+            align-self: flex-start;
+            background: linear-gradient(135deg, var(--primary), #6D28D9);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.3);
+        }
+        .comment-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.4);
+        }
+        .comment-list-wrap {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 24px;
+            max-height: 720px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+        }
+        .comment-list-wrap::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list-wrap::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .comment-list-wrap::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+        }
+        .comment-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: var(--transition);
+        }
+        .comment-item:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .comment-nickname {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .comment-time {
+            margin-left: auto;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .comment-tags-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        .comment-tag {
+            background: rgba(79, 70, 229, 0.12);
+            color: var(--accent-light);
+            border-radius: 14px;
+            padding: 2px 12px;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .comment-content {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+        .comment-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .comment-actions button {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+            padding: 4px 0;
+        }
+        .comment-actions button:hover {
+            color: var(--accent-light);
+        }
+        .comment-load-more {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 14px;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .comment-load-more:hover {
+            color: var(--text-secondary);
+        }
+        /* ===== 页脚 ===== */
+        .site-footer {
+            padding: 60px 40px;
+            background: #0A0C16;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+        .site-footer p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 8px 0;
+        }
+        /* ===== 响应式 ===== */
+        @media (max-width: 992px) {
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero .container {
+                flex-direction: column;
+                padding-top: 40px;
+            }
+            .hero-right {
+                max-width: 100%;
+            }
+            .comment-container {
+                grid-template-columns: 1fr;
+            }
+            .navbar-menu {
+                gap: 20px;
+            }
+        }
+        @media (max-width: 768px) {
+            .navbar-menu {
+                display: none;
+            }
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                min-height: auto;
+                padding: 100px 0 40px;
+            }
+            .hero .container {
+                flex-direction: column;
+                padding-top: 20px;
+            }
+            .comment-container {
+                padding: 20px;
+                grid-template-columns: 1fr;
+            }
+            .comment-list-wrap {
+                max-height: 500px;
+            }
+            .site-footer {
+                padding: 30px 20px;
+            }
+            .navbar .container {
+                height: 60px;
+            }
+            .navbar-logo {
+                height: 38px;
+            }
+            .logo-icon {
+                width: 38px;
+                height: 38px;
+            }
+            .logo-text {
+                font-size: 17px;
+            }
+        }
+        /* ===== 动画 ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        .animate-in:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+        .animate-in:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+        .animate-in:nth-child(4) {
+            animation-delay: 0.45s;
+        }
+        .animate-in:nth-child(5) {
+            animation-delay: 0.6s;
+        }
+        .animate-in:nth-child(6) {
+            animation-delay: 0.75s;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .animate-in {
+                animation: none;
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <canvas id="particle-canvas"></canvas>
+    <!-- ===== 固定导航栏 ===== -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="12" rx="3" />
+                        <path d="M10 9l5 3-5 3V9z" fill="rgba(255,255,255,0.6)" stroke="none" />
+                    </svg>
+                </div>
+                <span class="logo-text">完美剧院</span>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="#section-video">精选视频</a></li>
+                <li><a href="#section-advantage">核心优势</a></li>
+                <li><a href="#section-news">相关资讯</a></li>
+                <li><a href="#section-faq">常见问题</a></li>
+                <li><a href="#section-comment">留言</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- ===== 首屏 Banner ===== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-left">
+                <div class="hero-tag"><i>→</i> 全网最新影视聚合平台</div>
+                <h1>视频社区完美剧院<br>一站式观影天堂</h1>
+                <p class="hero-desc">汇聚海量高清资源，覆盖热门剧集、经典电影、综艺动漫，智能推荐懂你所需，开启沉浸式极致观影体验。</p>
+                <div class="hero-tags">
+                    <span>4K超清</span>
+                    <span>独家版权</span>
+                    <span>智能推荐</span>
+                    <span>多端同步</span>
+                </div>
+                <div class="hero-btns">
+                    <button class="btn-primary">立即观影 →</button>
+                    <button class="btn-secondary">探索社区</button>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="monitor">
+                    <div class="monitor-statusbar">
+                        <div class="status-dot"></div>
+                        <div class="status-dot"></div>
+                        <div class="status-dot"></div>
+                    </div>
+                    <div class="monitor-body">
+                        <div class="monitor-brand">
+                            <div class="monitor-brand-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="12" rx="3"/><path d="M10 9l5 3-5 3V9z" fill="rgba(255,255,255,0.6)" stroke="none"/></svg>
+                            </div>
+                            <div class="monitor-brand-name">完美剧院</div>
+                        </div>
+                        <div class="monitor-gauge">
+                            <svg viewBox="0 0 110 110">
+                                <defs>
+                                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#818CF8"/>
+                                        <stop offset="100%" stop-color="#06B6D4"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle class="gauge-bg" cx="55" cy="55" r="50"/>
+                                <circle class="gauge-progress" cx="55" cy="55" r="50"/>
+                                <text class="gauge-center" x="55" y="58">88%</text>
+                            </svg>
+                        </div>
+                        <div class="monitor-stats">
+                            <div class="stat-item"><span>今日更新</span><span>36部</span></div>
+                            <div class="stat-item"><span>在线人数</span><span>1.2w</span></div>
+                            <div class="stat-item"><span>热门剧集</span><span>TOP 10</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 核心优势模块 ===== -->
+    <section class="section-advantage" id="section-advantage">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2>为什么选择完美剧院</h2>
+                <p class="sub-title">六大核心优势，只为给你更极致的观影体验</p>
+            </div>
+            <div class="advantage-grid">
+                <div class="advantage-card animate-in">
+                    <div class="advantage-icon">⚡</div>
+                    <h3>极速播放</h3>
+                    <p>智能CDN加速技术，毫秒级响应，1080P高码率流畅无卡顿，畅享零缓冲观影体验。</p>
+                </div>
+                <div class="advantage-card animate-in">
+                    <div class="advantage-icon">⭐</div>
+                    <h3>海量资源</h3>
+                    <p>超20万小时正版影视库，涵盖全球院线大片、独家网剧、经典老片，每天持续更新。</p>
+                </div>
+                <div class="advantage-card animate-in">
+                    <div class="advantage-icon">🎬</div>
+                    <h3>智能推荐</h3>
+                    <p>基于深度学习的个性化推荐算法，精准洞察你的观影喜好，每一帧都是心头好。</p>
+                </div>
+                <div class="advantage-card animate-in">
+                    <div class="advantage-icon">🔔</div>
+                    <h3>多端同步</h3>
+                    <p>手机、Pad、电视、网页全平台顺畅切换，观看进度自动同步，无缝享受追剧乐趣。</p>
+                </div>
+                <div class="advantage-card animate-in">
+                    <div class="advantage-icon">🎯</div>
+                    <h3>纯净体验</h3>
+                    <p>极简界面无冗余干扰，一键免广告沉浸观影，专注享受视听盛宴。</p>
+                </div>
+                <div class="advantage-card animate-in">
+                    <div class="advantage-icon">💬</div>
+                    <h3>社区互动</h3>
+                    <p>追剧弹幕实时互动，影评讨论区汇聚同好，让观影不再孤单。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 精选视频模块 ===== -->
+    <section class="section-video" id="section-video">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2>🔥 本周精选热播</h2>
+                <p class="sub-title">编辑精心挑选的高分佳作，不容错过的口碑好剧</p>
+            </div>
+            <div class="video-grid">
+                <!-- 视频卡片1 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg,#0F172A,#1E1B4B);">
+                        <span class="tag"><i>📺</i> 热播剧集</span>
+                        <div class="play-btn"><i>▶</i></div>
+                        <span class="video-duration">45:20</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">《繁花》王家卫执导</h3>
+                        <p class="video-desc">聚焦上海滩风云变幻，胡歌领衔演绎股市传奇，视觉美学极致呈现。</p>
+                        <div class="video-meta">
+                            <span>📊 235万次播放</span>
+                            <span>👍 2.1万赞</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">豆瓣8.9</span>
+                            <span class="tag">当代都市</span>
+                            <span class="tag">人性</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 视频卡片2 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg,#1E3A8A,#0F172A);">
+                        <span class="tag"><i>🎬</i> 科幻巨制</span>
+                        <div class="play-btn"><i>▶</i></div>
+                        <span class="video-duration">1:16:35</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">《三体》科幻史诗</h3>
+                        <p class="video-desc">刘慈欣同名小说改编，硬核科幻视觉震撼，探讨人类文明与宇宙法则。</p>
+                        <div class="video-meta">
+                            <span>📊 189万次播放</span>
+                            <span>👍 1.8万赞</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">豆瓣8.7</span>
+                            <span class="tag">科幻</span>
+                            <span class="tag">悬疑</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 视频卡片3 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg,#831843,#4C0519);">
+                        <span class="tag"><i>📖</i> 文学改编</span>
+                        <div class="play-btn"><i>▶</i></div>
+                        <span class="video-duration">50:12</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">《长安的荔枝》</h3>
+                        <p class="video-desc">马伯庸原著改编，大唐小吏的极限运输挑战，人间烟火与历史奇观交织。</p>
+                        <div class="video-meta">
+                            <span>📊 156万次播放</span>
+                            <span>👍 1.5万赞</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">豆瓣8.5</span>
+                            <span class="tag">历史</span>
+                            <span class="tag">美食</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 视频卡片4 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg,#1E3A8A,#111827);">
+                        <span class="tag"><i>🔍</i> 悬疑刑侦</span>
+                        <div class="play-btn"><i>▶</i></div>
+                        <span class="video-duration">42:44</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">《猎罪图鉴》</h3>
+                        <p class="video-desc">画像师破案奇才＋刑警队长，用画笔追缉真凶，揭秘尘封罪案。</p>
+                        <div class="video-meta">
+                            <span>📊 142万次播放</span>
+                            <span>👍 1.2万赞</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">豆瓣7.9</span>
+                            <span class="tag">犯罪</span>
+                            <span class="tag">烧脑</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 视频卡片5 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg,#4C1D95,#312E81);">
+                        <span class="tag"><i>✨</i> 古装仙侠</span>
+                        <div class="play-btn"><i>▶</i></div>
+                        <span class="video-duration">48:00</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">《与凤行》</h3>
+                        <p class="video-desc">赵丽颖林更新再续前缘，魔界女王爷与行止神君的虐恋传奇。</p>
+                        <div class="video-meta">
+                            <span>📊 178万次播放</span>
+                            <span>👍 1.9万赞</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">豆瓣8.1</span>
+                            <span class="tag">仙侠</span>
+                            <span class="tag">爱情</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 视频卡片6 -->
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg,#0F766E,#134E4A);">
+                        <span class="tag"><i>🏙️</i> 都市职场</span>
+                        <div class="play-btn"><i>▶</i></div>
+                        <span class="video-duration">41:50</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">《城中之城》</h3>
+                        <p class="video-desc">金融都市的权谋博弈，两代从业者的理想与现实碰撞。</p>
+                        <div class="video-meta">
+                            <span>📊 98万次播放</span>
+                            <span>👍 8600赞</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">豆瓣8.3</span>
+                            <span class="tag">职场</span>
+                            <span class="tag">权谋</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 相关资讯模块 ===== -->
+    <section class="section-news" id="section-news">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2>相关资讯</h2>
+                <p class="sub-title">行业动态 · 深度观察 · 娱乐前瞻</p>
+            </div>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-date">2026-05-12</div>
+                    <h3 class="news-title">2026年春季剧集市场观察：现实题材全面回归</h3>
+                    <p>随着生活流叙事崛起，多部关注社会议题的现实主义剧集霸榜，观众审美正向更深层次迈进。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-05-08</div>
+                    <h3 class="news-title">流媒体平台竞争白热化，版权争夺进入下半场</h3>
+                    <p>各大平台拼制作、拼独播，短剧与长剧的边界逐渐模糊，内容为王成为共识。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-04-28</div>
+                    <h3 class="news-title">从《繁花》看电视剧电影化创作新趋势</h3>
+                    <p>王家卫导演将电影美学带入电视剧领域，每一帧都可供推敲，引发行业广泛讨论。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-04-19</div>
+                    <h3 class="news-title">影视解说短视频对剧集口碑传播的影响研究</h3>
+                    <p>短视频碎片化解读正在改变追剧习惯，真正的口碑仍需要优质长内容来沉淀。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-04-10</div>
+                    <h3 class="news-title">国产科幻剧崛起之路：从《三体》到未来</h3>
+                    <p>《三体》之后国产科幻剧迎来井喷，中国式科幻美学正在构建独特表达体系。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-04-02</div>
+                    <h3 class="news-title">大数据解码用户观影习惯：我们如何选择一部剧</h3>
+                    <p>兴趣标签、口碑评分与社交推荐成为影响观众选剧的三大核心因素。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 常见问题 FAQ ===== -->
+    <section class="section-faq" id="section-faq">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2>影视冷知识 · 常见问题</h2>
+                <p class="sub-title">关于经典作品，你了解多少？</p>
+            </div>
+            <div class="faq-list">
+                <!-- FAQ 1 -->
+                <div class="faq-item active">
+                    <button class="faq-question">
+                        <i class="fa-solid fa-film"></i>
+                        《肖申克的救赎》中安迪在监狱广播放的歌剧是什么？
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>播放的是莫扎特歌剧《费加罗的婚礼》中的咏叹调《晚风轻柔的歌声》</li>
+                            <li>这段配乐由意大利作曲家莫扎特创作于1786年</li>
+                            <li>安迪反锁广播室播放唱片，让全监狱囚犯都听到这段音乐</li>
+                            <li>这一幕象征自由与希望的永恒主题</li>
+                            <li>蒂姆·罗宾斯在拍摄时真的学会了操作老式唱片机</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <i class="fa-solid fa-ship"></i>
+                        《泰坦尼克号》杰克为露丝画素描实际拍摄了多少次？
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>这段场景实际拍摄了大约10次</li>
+                            <li>导演詹姆斯·卡梅隆要求完美构图</li>
+                            <li>莱昂纳多和凯特在拍摄间隙建立了深厚友谊</li>
+                            <li>素描画作由卡梅隆亲自手绘</li>
+                            <li>最终选用了第7次拍摄的镜头</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <i class="fa-solid fa-dice"></i>
+                        《盗梦空间》结局中陀螺到底停下了没有？
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>电影在陀螺旋转时戛然而止，留下开放式结局</li>
+                            <li>诺兰刻意避免给出明确答案</li>
+                            <li>柯布在片中佩戴的婚戒是区分梦境的隐藏线索</li>
+                            <li>整部电影中柯布只在梦境中看到孩子们的正脸</li>
+                            <li>诺兰表示"柯布是否回到现实不重要，重要的是他选择了放下"</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <i class="fa-solid fa-running"></i>
+                        《阿甘正传》中阿甘跑步穿越美国的镜头拍摄了多少天？
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>阿甘跑步的镜头集中拍摄了约8天</li>
+                            <li>拍摄地点横跨美国多个州</li>
+                            <li>阿甘的跑步路线全长超过3万公里</li>
+                            <li>汤姆·汉克斯拍摄期间每天跑步约5至10公里</li>
+                            <li>三次横跨美国有真实原型人物打底</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <i class="fa-solid fa-masks-theater"></i>
+                        《霸王别姬》里程蝶衣的京剧妆容有何特点？
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>京剧妆容全部由北京京剧院的专业化妆师完成</li>
+                            <li>程蝶衣的戏服共有4套，每套耗时三个月手工刺绣</li>
+                            <li>张国荣曾在京剧大师张曼玲指导下学习数月</li>
+                            <li>"贵妃醉酒"段落使用了真实的戏曲舞台妆</li>
+                            <li>卸妆镜头拍摄时张国荣特意保留妆容六小时体会心境</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- FAQ 6 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <i class="fa-solid fa-shield"></i>
+                        《复仇者联盟4》中美队穿越后盾牌为何变旧了？
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>美队穿越回过去选择与卡特共度一生，盾牌自然老化</li>
+                            <li>老年美队将盾牌交给了猎鹰山姆·威尔逊</li>
+                            <li>编剧表示这象征力量与责任的代际传承</li>
+                            <li>盾牌转交场景保留了完整情感铺垫</li>
+                            <li>克里斯·埃文斯拍摄该场景时动情落泪</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 评论留言模块 ===== -->
+    <section class="section-comment" id="section-comment">
+        <div class="container">
+            <div class="section-title-wrap">
+                <h2>观众留言</h2>
+                <p class="sub-title">来自影迷的声音 · 你的每一条建议我们都能看到</p>
+            </div>
+            <div class="comment-container">
+                <!-- 左：动态表单区 -->
+                <div class="comment-form-wrap">
+                    <label>昵称</label>
+                    <input type="text" class="comment-input" placeholder="你的昵称" maxlength="20">
+                    <label>留言内容</label>
+                    <textarea class="comment-input comment-textarea" placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                    <button class="comment-submit">↑ 发布留言</button>
+                </div>
+                <!-- 右：评论列表 -->
+                <div class="comment-list-wrap">
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">追</div>
+                            <span class="comment-nickname">追剧小仙女</span>
+                            <span class="comment-time">2026-05-15 21:08</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🔥 热议</span></div>
+                        <p class="comment-content">《繁花》的画面真的太美了，每一帧都能当壁纸，王家卫的审美绝了！</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 328</span>
+                            <span>💬 12</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">影</div>
+                            <span class="comment-nickname">电影雷达</span>
+                            <span class="comment-time">2026-05-15 19:56</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">理性</span></div>
+                        <p class="comment-content">《三体》第二季什么时候上线？期待了整整一年了，希望不要跳票啊！</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 412</span>
+                            <span>💬 20</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">光</div>
+                            <span class="comment-nickname">光影旅人</span>
+                            <span class="comment-time">2026-05-15 18:33</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🎯 精彩</span></div>
+                        <p class="comment-content">终于找到能实时同步播放进度的平台了，手机看到一半换电视继续，太方便了。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 265</span>
+                            <span>💬 8</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">夜</div>
+                            <span class="comment-nickname">深夜放映员</span>
+                            <span class="comment-time">2026-05-15 17:20</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">讨论</span></div>
+                        <p class="comment-content">《霸王别姬》真的是华语电影巅峰，张国荣之后再无程蝶衣。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 389</span>
+                            <span>💬 15</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">剧</div>
+                            <span class="comment-nickname">剧情控阿杰</span>
+                            <span class="comment-time">2026-05-15 16:05</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🔥 热议</span></div>
+                        <p class="comment-content">求求了，把《猎罪图鉴》第三季安排上吧！等不及要看檀健次的新案子了！</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 521</span>
+                            <span>💬 30</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">荧</div>
+                            <span class="comment-nickname">荧幕行者</span>
+                            <span class="comment-time">2026-05-15 14:47</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">⭐ 好评</span></div>
+                        <p class="comment-content">整个平台界面非常清爽，没有烦人的弹窗广告，值得点赞。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 208</span>
+                            <span>💬 6</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">星</div>
+                            <span class="comment-nickname">星夜看客</span>
+                            <span class="comment-time">2026-05-15 13:18</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">观点</span></div>
+                        <p class="comment-content">我觉得《城中之城》对金融行业的刻画真的非常真实了，作为从业者代入感极强。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 156</span>
+                            <span>💬 9</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">沧</div>
+                            <span class="comment-nickname">沧海拾珠</span>
+                            <span class="comment-time">2026-05-15 11:30</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🤔 讨论</span></div>
+                        <p class="comment-content">谁能解释一下《盗梦空间》最后柯布到底回来了没有，我至今没想明白。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 348</span>
+                            <span>💬 25</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">故</div>
+                            <span class="comment-nickname">故事情节</span>
+                            <span class="comment-time">2026-05-15 09:45</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🔥 热议</span></div>
+                        <p class="comment-content">希望多上一些经典老电影，想补《肖申克的救赎》这种，一直找不到高清片源。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 278</span>
+                            <span>💬 11</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">迷</div>
+                            <span class="comment-nickname">迷影逐光</span>
+                            <span class="comment-time">2026-05-14 22:36</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">催更</span></div>
+                        <p class="comment-content">《与凤行》最后一集看完了，圆满了！求番外篇呐二位编剧大大~</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 431</span>
+                            <span>💬 22</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">屏</div>
+                            <span class="comment-nickname">屏幕前的猫</span>
+                            <span class="comment-time">2026-05-14 20:09</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🎯 精彩</span></div>
+                        <p class="comment-content">字幕翻译质量很高，看外国影片没有违和感，谢谢你们用心了。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 125</span>
+                            <span>💬 4</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">半</div>
+                            <span class="comment-nickname">半盏流年</span>
+                            <span class="comment-time">2026-05-14 18:27</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">观点</span></div>
+                        <p class="comment-content">我觉得平台可以去挖掘一些独立导演的小众作品，差异化竞争才走得远。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 188</span>
+                            <span>💬 10</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">光</div>
+                            <span class="comment-nickname">光影交错</span>
+                            <span class="comment-time">2026-05-14 16:55</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">理性</span></div>
+                        <p class="comment-content">《长安的荔枝》对唐朝官场生态的还原非常精彩，马伯庸历史功底确实深厚。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 274</span>
+                            <span>💬 13</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">剧</div>
+                            <span class="comment-nickname">剧场守望者</span>
+                            <span class="comment-time">2026-05-14 15:21</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🔥 热议</span></div>
+                        <p class="comment-content">奈飞出品的剧集画质是真的顶，不过希望多买点国产精品剧，不能只做国外搬运工。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 236</span>
+                            <span>💬 7</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">一</div>
+                            <span class="comment-nickname">一帧一世界</span>
+                            <span class="comment-time">2026-05-14 13:46</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">好评</span></div>
+                        <p class="comment-content">首页推荐算法非常懂我，连续推了好几个都是我喜欢的类型片，绝了！</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 214</span>
+                            <span>💬 2</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">猫</div>
+                            <span class="comment-nickname">猫眼观剧</span>
+                            <span class="comment-time">2026-05-14 11:02</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">讨论</span></div>
+                        <p class="comment-content">《阿甘正传》真的是百看不腻，每次看都有不同的感悟，人生就像巧克力。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 318</span>
+                            <span>💬 14</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">风</div>
+                            <span class="comment-nickname">风起影视</span>
+                            <span class="comment-time">2026-05-14 09:15</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">催更</span></div>
+                        <p class="comment-content">希望平台能上线倍速播放时保留原声的功能，1.5倍速有时候听不清对白细节。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 88</span>
+                            <span>💬 5</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">云</div>
+                            <span class="comment-nickname">云端观影</span>
+                            <span class="comment-time">2026-05-13 22:42</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🔥 热议</span></div>
+                        <p class="comment-content">《城中之城》第18集的哭戏直接把我整破防了，演员演技集体在线。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 267</span>
+                            <span>💬 8</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">胶</div>
+                            <span class="comment-nickname">胶片记忆</span>
+                            <span class="comment-time">2026-05-13 20:16</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">好评</span></div>
+                        <p class="comment-content">视频社区完美剧院这个名字起得好，确实是完美观影的不二之选。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 96</span>
+                            <span>💬 1</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">看</div>
+                            <span class="comment-nickname">看剧不熬夜</span>
+                            <span class="comment-time">2026-05-13 18:35</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">讨论</span></div>
+                        <p class="comment-content">完美剧院的夜间模式太舒服了，深夜追剧眼睛一点都不累。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 148</span>
+                            <span>💬 3</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">星</div>
+                            <span class="comment-nickname">星空影迷</span>
+                            <span class="comment-time">2026-05-13 16:03</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🎯 精彩</span></div>
+                        <p class="comment-content">强烈推荐大家看看《猎罪图鉴》，结构紧凑不拖沓，每集都有反转。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 354</span>
+                            <span>💬 18</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">大</div>
+                            <span class="comment-nickname">大银幕之后</span>
+                            <span class="comment-time">2026-05-13 14:29</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">理性</span></div>
+                        <p class="comment-content">作为影视从业者，看到平台对画质的把控如此用心真的很感动，加油！</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 201</span>
+                            <span>💬 6</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">剧</div>
+                            <span class="comment-nickname">剧里剧外</span>
+                            <span class="comment-time">2026-05-12 23:18</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">讨论</span></div>
+                        <p class="comment-content">有人一起探讨《繁花》里宝总和阿宝到底是不是同一个人吗？我还没想明白。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 168</span>
+                            <span>💬 15</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">时</div>
+                            <span class="comment-nickname">时光影院</span>
+                            <span class="comment-time">2026-05-12 20:44</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🔥 热议</span></div>
+                        <p class="comment-content">这个平台让我把《霸王别姬》刷了五遍，每一遍都会发现新的细节。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 285</span>
+                            <span>💬 9</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">虚</div>
+                            <span class="comment-nickname">虚拟与现实</span>
+                            <span class="comment-time">2026-05-12 18:30</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">讨论</span></div>
+                        <p class="comment-content">《泰坦尼克号》重映版你们会去看吗？大银幕上的小李子真的神颜啊！</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 198</span>
+                            <span>💬 5</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">剧</div>
+                            <span class="comment-nickname">剧海浮沉</span>
+                            <span class="comment-time">2026-05-12 16:12</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">观点</span></div>
+                        <p class="comment-content">希望平台能增加观看电影时的背景资料展示，比如导演访谈、幕后花絮这些。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 124</span>
+                            <span>💬 3</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">每</div>
+                            <span class="comment-nickname">每一帧是你</span>
+                            <span class="comment-time">2026-05-12 13:06</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🔥 热议</span></div>
+                        <p class="comment-content">《与凤行》的服化道太精致了，赵丽颖每一套造型都美到我的心巴上！</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 462</span>
+                            <span>💬 21</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">影</div>
+                            <span class="comment-nickname">影视圈新人</span>
+                            <span class="comment-time">2026-05-12 10:55</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">催更</span></div>
+                        <p class="comment-content">在这里把《肖申克的救赎》看完的，简直相见恨晚！好作品永远不会过时。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 177</span>
+                            <span>💬 4</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">场</div>
+                            <span class="comment-nickname">场记板</span>
+                            <span class="comment-time">2026-05-12 08:33</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🎯 精彩</span></div>
+                        <p class="comment-content">《城中之城》的摄影构图真的有点电影的质感了，国产剧越来越讲究了。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 218</span>
+                            <span>💬 7</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">高</div>
+                            <span class="comment-nickname">高光时刻</span>
+                            <span class="comment-time">2026-05-11 22:20</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">好评</span></div>
+                        <p class="comment-content">会员价格很良心，一顿饭钱就能看一个月的高品质片源，值回票价。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 203</span>
+                            <span>💬 2</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">暗</div>
+                            <span class="comment-nickname">暗房影像</span>
+                            <span class="comment-time">2026-05-11 20:10</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">讨论</span></div>
+                        <p class="comment-content">希望开一个影评板块，让影迷们可以写长评，而不只是短平快的弹幕。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 116</span>
+                            <span>💬 4</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">幕</div>
+                            <span class="comment-nickname">幕布之后</span>
+                            <span class="comment-time">2026-05-11 18:05</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">理性</span></div>
+                        <p class="comment-content">这个平台的字幕准确率很高，看英剧美剧都不用担心翻译腔的问题。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 145</span>
+                            <span>💬 2</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">追</div>
+                            <span class="comment-nickname">追剧不停</span>
+                            <span class="comment-time">2026-05-11 16:28</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🔥 热议</span></div>
+                        <p class="comment-content">《长安的荔枝》太下饭了！美食镜头拍得比舌尖还诱人，把我看饿了。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 330</span>
+                            <span>💬 17</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">影</div>
+                            <span class="comment-nickname">影迷小筑</span>
+                            <span class="comment-time">2026-05-11 14:33</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🎯 精彩</span></div>
+                        <p class="comment-content">在完美剧院把《复仇者联盟》全系列重温了一遍，IMAX效果太震撼了！</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 255</span>
+                            <span>💬 6</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">镜</div>
+                            <span class="comment-nickname">镜头语言</span>
+                            <span class="comment-time">2026-05-11 12:09</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">讨论</span></div>
+                        <p class="comment-content">建议增加电影知识科普卡片，帮助观众理解一些背景设定，观感会更好。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 98</span>
+                            <span>💬 3</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">第</div>
+                            <span class="comment-nickname">第八艺术</span>
+                            <span class="comment-time">2026-05-11 10:22</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">好评</span></div>
+                        <p class="comment-content">希望这个平台能一直做下去，我会一直支持你们的，良心平台不多了。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 202</span>
+                            <span>💬 5</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">放</div>
+                            <span class="comment-nickname">放映厅里</span>
+                            <span class="comment-time">2026-05-11 08:55</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🔥 热议</span></div>
+                        <p class="comment-content">《繁花》原声带什么时候上架？配乐实在太好听了，想单曲循环。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 287</span>
+                            <span>💬 11</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">卧</div>
+                            <span class="comment-nickname">卧底影评人</span>
+                            <span class="comment-time">2026-05-10 22:31</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">理性</span></div>
+                        <p class="comment-content">其实《三体》的电视剧版能拍到这个程度已经很惊喜了，期待第二季能更上一层楼。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 342</span>
+                            <span>💬 9</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">梦</div>
+                            <span class="comment-nickname">梦中观影</span>
+                            <span class="comment-time">2026-05-10 20:18</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">讨论</span></div>
+                        <p class="comment-content">深夜看《盗梦空间》真的会失眠，脑子一直在转，太烧脑了好晕。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 154</span>
+                            <span>💬 6</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">映</div>
+                            <span class="comment-nickname">映像之外</span>
+                            <span class="comment-time">2026-05-10 17:09</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🎯 精彩</span></div>
+                        <p class="comment-content">希望平台多举办一些影迷交流活动，让喜欢电影的人能够在线下相聚。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 112</span>
+                            <span>💬 4</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">观</div>
+                            <span class="comment-nickname">观影者老马</span>
+                            <span class="comment-time">2026-05-10 15:45</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">好评</span></div>
+                        <p class="comment-content">作为一个老电影迷，能在这样清爽的平台上看到高清修复版老片，十分感动。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 286</span>
+                            <span>💬 7</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">海</div>
+                            <span class="comment-nickname">海角观影人</span>
+                            <span class="comment-time">2026-05-10 13:22</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">催更</span></div>
+                        <p class="comment-content">短剧也想要！最近刷了好多短剧，希望完美剧院也能上一些精品短剧。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 143</span>
+                            <span>💬 5</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">无</div>
+                            <span class="comment-nickname">无剧不欢</span>
+                            <span class="comment-time">2026-05-10 10:50</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">讨论</span></div>
+                        <p class="comment-content">有人觉得《猎罪图鉴》里沈翊的一幅画其实暗示了真凶吗？我有个大胆的猜测。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 231</span>
+                            <span>💬 12</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">蒙</div>
+                            <span class="comment-nickname">蒙太奇旅人</span>
+                            <span class="comment-time">2026-05-10 08:08</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">观点</span></div>
+                        <p class="comment-content">视频社区完美剧院的推荐算法比某些大厂还智能，几乎每次推剧都对胃口。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 188</span>
+                            <span>💬 3</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">电</div>
+                            <span class="comment-nickname">电子羊与电影</span>
+                            <span class="comment-time">2026-05-09 22:50</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">讨论</span></div>
+                        <p class="comment-content">《泰坦尼克号》如果当年杰克也上了木板，电影就少了那份永恒的遗憾美。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 176</span>
+                            <span>💬 8</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">小</div>
+                            <span class="comment-nickname">小岛放映员</span>
+                            <span class="comment-time">2026-05-09 20:27</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🔥 热议</span></div>
+                        <p class="comment-content">完美剧院里《与凤行》的弹幕氛围真好，大家都在认真讨论剧情，没有吵架的。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 119</span>
+                            <span>💬 2</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">北</div>
+                            <span class="comment-nickname">北海以北</span>
+                            <span class="comment-time">2026-05-09 18:42</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">理性</span></div>
+                        <p class="comment-content">看了《城中之城》，觉得职场剧终于不走悬浮路线了，能落地是好事。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 132</span>
+                            <span>💬 2</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">家</div>
+                            <span class="comment-nickname">家有影迷女</span>
+                            <span class="comment-time">2026-05-09 15:21</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">好评</span></div>
+                        <p class="comment-content">给孩子在完美剧院找动画片，发现这里儿童分类也做得非常细致，家长放心。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 92</span>
+                            <span>💬 1</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">白</div>
+                            <span class="comment-nickname">白夜电影</span>
+                            <span class="comment-time">2026-05-09 12:48</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">🎯 精彩</span></div>
+                        <p class="comment-content">希望后续能上线杜比音效支持，目前的音质已经很好了，但还能更上一层楼。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 84</span>
+                            <span>💬 2</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">旅</div>
+                            <span class="comment-nickname">旅途中看剧</span>
+                            <span class="comment-time">2026-05-09 10:15</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">讨论</span></div>
+                        <p class="comment-content">离线缓存功能太实用了，高铁上无信号也能流畅追剧，完美剧院的细节做得真好。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 246</span>
+                            <span>💬 8</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">电</div>
+                            <span class="comment-nickname">电影考古队</span>
+                            <span class="comment-time">2026-05-09 08:30</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">观点</span></div>
+                        <p class="comment-content">《霸王别姬》里那些戏班子的规矩，现在很多年轻观众可能都不了解，建议平台做科普。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 164</span>
+                            <span>💬 3</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">南</div>
+                            <span class="comment-nickname">南山南的影迷</span>
+                            <span class="comment-time">2026-05-09 06:50</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">催更</span></div>
+                        <p class="comment-content">完美剧院的日剧资源也多点好吗！最近想看《重启人生》的续集，急！</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 213</span>
+                            <span>💬 10</span>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <div class="comment-avatar">终</div>
+                            <span class="comment-nickname">终极荧幕情</span>
+                            <span class="comment-time">2026-05-09 00:12</span>
+                        </div>
+                        <div class="comment-tags-row"><span class="comment-tag">理性</span></div>
+                        <p class="comment-content">建议增加历史观看记录导出功能，方便做自己的年度看片总结。</p>
+                        <div class="comment-actions">
+                            <button>💬 回复</button>
+                            <span>👍 76</span>
+                            <span>💬 1</span>
+                        </div>
+                    </div>
+                    <div class="comment-load-more">
+                        向下滑动查看更多留言 <span>↓</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 页脚版权 ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 视频社区完美剧院 · 完美剧院 All Rights Reserved.</p>
+            <p>本站所有内容仅供个人学习交流，请于下载后24小时内删除。如有侵犯您的权益，请联系我们处理。</p>
+        </div>
+    </footer>
+    <!-- ===== 结构化数据 JSON-LD ===== -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": "《肖申克的救赎》中安迪在监狱广播放的歌剧是什么？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "播放的是莫扎特歌剧《费加罗的婚礼》中的咏叹调《晚风轻柔的歌声》，这段配乐由莫扎特创作于1786年，在电影中安迪反锁广播室播放唱片，让全监狱囚犯都听到了这段音乐，象征自由与希望的永恒主题。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《泰坦尼克号》杰克为露丝画素描实际拍摄了多少次？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "这段场景实际拍摄了大约10次，导演詹姆斯·卡梅隆要求完美构图，素描画作由卡梅隆亲自手绘，最终选用了第7次拍摄的镜头。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《盗梦空间》结局中陀螺到底停下了没有？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "电影在陀螺旋转时戛然而止，留下开放式结局。诺兰刻意避免给出明确答案，柯布在片中佩戴的婚戒是区分梦境的隐藏线索，整部电影中柯布只在梦境中看到孩子们的正脸。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《阿甘正传》中阿甘跑步穿越美国的镜头拍摄了多少天？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "阿甘跑步的镜头集中拍摄了约8天，拍摄地点横跨美国多个州，汤姆·汉克斯拍摄期间每天跑步约5至10公里，三次横跨美国有真实原型人物打底。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《霸王别姬》里程蝶衣的京剧妆容有何特点？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "京剧妆容全部由北京京剧院的专业化妆师完成，程蝶衣的戏服共有4套，每套耗时三个月手工刺绣，张国荣曾在京剧大师张曼玲指导下学习数月，卸妆镜头拍摄时特意保留妆容六小时体会心境。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《复仇者联盟4》中美队穿越后盾牌为何变旧了？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "美队穿越回过去选择与卡特共度一生，盾牌作为老物件自然老化，老年美队将盾牌交给了猎鹰山姆·威尔逊，编剧表示这象征力量与责任的代际传承。"
+                }
+            }]
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "视频社区完美剧院 - 本周精选热播剧集",
+            "description": "汇聚热门高分剧集，《繁花》《三体》《长安的荔枝》《猎罪图鉴》《与凤行》《城中之城》等精彩内容尽在完美剧院。",
+            "thumbnailUrl": "https://www.example.com/thumb.jpg",
+            "uploadDate": "2026-05-12T08:00:00+08:00",
+            "duration": "PT30M",
+            "publisher": {
+                "@type": "Organization",
+                "name": "完美剧院"
+            }
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "2026年春季剧集市场观察：现实题材全面回归",
+            "datePublished": "2026-05-12T08:00:00+08:00",
+            "dateModified": "2026-05-12T10:00:00+08:00",
+            "author": {
+                "@type": "Organization",
+                "name": "视频社区完美剧院编辑部"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "视频社区完美剧院"
+            },
+            "description": "随着生活流叙事崛起，多部关注社会议题的现实主义剧集霸榜，观众审美正向更深层次迈进。"
+        }
+    </script>
+    <!-- ===== 自定义脚本 ===== -->
+    <script>
+        // 粒子背景
+        (function() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const colors = ['#4F46E5', '#06B6D4', '#818CF8', '#67E8F9'];
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 0.4;
+                    this.vy = (Math.random() - 0.5) * 0.4;
+                    this.radius = Math.random() * 2.5 + 0.5;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.alpha = Math.random() * 0.5 + 0.2;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = this.alpha;
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                }
+            }
+            function init() {
+                particles = [];
+                const count = Math.min(80, Math.floor(window.innerWidth / 20));
+                for (let i = 0; i < count; i++) {
+                    particles.push(new Particle());
+                }
+            }
+            init();
+            window.addEventListener('resize', init);
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                // 连线效果
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 150) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = 'rgba(129, 140, 248, ' + (0.2 * (1 - dist / 150)) + ')';
+                            ctx.lineWidth = 0.6;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+        // FAQ 手风琴交互
+        (function() {
+            const items = document.querySelectorAll('.faq-item');
+            items.forEach(item => {
+                const btn = item.querySelector('.faq-question');
+                btn.addEventListener('click', function() {
+                    const isActive = item.classList.contains('active');
+                    // 全部折叠
+                    items.forEach(i => i.classList.remove('active'));
+                    // 如果之前不是激活状态，则打开当前项
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        })();
+        // 滚动淡入动画
+        (function() {
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            const targets = document.querySelectorAll('.advantage-card, .video-card, .news-card, .faq-item');
+            targets.forEach(el => observer.observe(el));
+            // 给已进入视口的元素添加淡入样式
+            const style = document.createElement('style');
+            style.textContent = `
+            .advantage-card, .video-card, .news-card, .faq-item {
+              opacity: 0;
+              transform: translateY(30px);
+              transition: opacity 0.8s ease, transform 0.8s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            }
+            .advantage-card.visible, .video-card.visible, .news-card.visible, .faq-item.visible {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          `;
+            document.head.appendChild(style);
+            // 手动触发一次检查
+            setTimeout(() => {
+                const elements = document.querySelectorAll('.advantage-card, .video-card, .news-card, .faq-item');
+                elements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        el.classList.add('visible');
+                        observer.unobserve(el);
+                    }
+                });
+            }, 100);
+        })();
+        // 导航栏平滑滚动
+        (function() {
+            const links = document.querySelectorAll('.navbar-menu a[href^="#"]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        const navHeight = document.querySelector('.navbar').offsetHeight;
+                        const top = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                        window.scrollTo({ top: top, behavior: 'smooth' });
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
